@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>116年夏日樂學(4~6年級)+和草閱讀(1~3年級)｜教師可授課時段便利貼統計表</title>
+  <style>
+    :root {
+      --bg-board: #fcfcfd;
+      --dot-color: #dcdde4;
+      --note-bg: #fff5a8;
+      --note-bg-dim: #faf6d8;
+      --note-border: #efe27d;
+      --note-shadow: 0 3px 6px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+      --text-main: #22252a;
+      --text-muted: #6b7280;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --internal-bg: #dbeafe;
+      --internal-fg: #1e40af;
+      --external-bg: #fce7f3;
+      --external-fg: #9d174d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 20px 48px;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-board);
+      background-image: radial-gradient(var(--dot-color) 1.3px, transparent 1.3px);
+      background-size: 20px 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    header.page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin-right: 4px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: #f3f4f6;
+      border-color: #9ca3af;
+    }
+
+    .btn.active {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-action {
+      border-radius: 8px;
+      background: #f9fafb;
+    }
+
+    .btn-print {
+      background: #1f2937;
+      color: #ffffff;
+      border-color: #1f2937;
+      border-radius: 8px;
+      margin-left: auto;
+    }
+
+    .btn-print:hover {
+      background: #111827;
+    }
+
+    .week-section {
+      margin-bottom: 28px;
+    }
+
+    .week-badge {
+      display: inline-block;
+      background: #1f2937;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: 92px repeat(5, minmax(165px, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-header {
+      text-align: center;
+      padding: 4px 6px 8px;
+    }
+
+    .col-header .slot-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .col-header .slot-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .date-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #1f2937;
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .date-cell .weekday {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .sticky-note {
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-radius: 2px;
+      box-shadow: var(--note-shadow);
+      padding: 14px 14px 10px;
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sticky-note:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.11);
+    }
+
+    .sticky-note.dimmed {
+      opacity: 0.35;
+      background: var(--note-bg-dim);
+    }
+
+    .sticky-note.highlighted {
+      outline: 3px solid #f59e0b;
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.25);
+    }
+
+    .teacher-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    .teacher-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 1px 5px;
+      margin: 1px -5px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .teacher-item:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    .teacher-item.is-target {
+      background: #f59e0b;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .role-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: auto;
+      letter-spacing: 0.3px;
+    }
+
+    .role-internal {
+      background: var(--internal-bg);
+      color: var(--internal-fg);
+    }
+
+    .role-external {
+      background: var(--external-bg);
+      color: var(--external-fg);
+    }
+
+    .hide-roles .role-tag {
+      display: none;
+    }
+
+    .note-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #78716c;
+      font-weight: 600;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      margin-top: 28px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    table.summary-table th,
+    table.summary-table td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.summary-table th {
+      background: #f9fafb;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    table.summary-table tr:hover td {
+      background: #fffbeb;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+      .col-header {
+        display: none;
+      }
+      .date-cell {
+        align-items: flex-start;
+        font-size: 20px;
+        padding: 10px 0 2px;
+        border-bottom: 2px solid #e5e7eb;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sticky-note {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .week-section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">116 年夏日樂學(4~6年級)+和草閱讀(1~3年級) 教師可授課時段便利貼統計表</h1>
+        <p class="page-subtitle">資料來源：Google 試算表《表單回覆 1》（共 10 位不重複老師；含早自習＋午餐與第 1~8 節）</p>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="篩選與操作工具列">
+      <div class="toolbar-row" id="teacherFilterRow">
+        <span class="toolbar-label">點選老師高亮時段：</span>
+        <button class="btn active" data-teacher="ALL">顯示全部 (10)</button>
+      </div>
+      <div class="toolbar-row">
+        <button class="btn btn-action" id="toggleRoleBtn">隱藏「校內／外聘」標籤</button>
+        <button class="btn btn-print" onclick="window.print()">列印 / 存成 PDF</button>
+      </div>
+    </section>
+
+    <main id="boardContainer"></main>
+
+    <section class="summary-card">
+      <h2>10 位老師可授課總覽</h2>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th style="width: 90px;">姓名</th>
+            <th style="width: 80px;">身分</th>
+            <th style="width: 90px;">可上天數</th>
+            <th style="width: 90px;">總節數</th>
+            <th>課程主題與備註</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const SLOTS = [
+      { key: "s0", name: "早自習＋午餐", time: "08:00–08:40、12:00–12:50" },
+      { key: "s12", name: "第1~2節", time: "08:50–10:20" },
+      { key: "s34", name: "第3~4節", time: "10:30–12:00" },
+      { key: "s56", name: "第5~6節", time: "13:00–14:30" },
+      { key: "s78", name: "第7~8節", time: "14:40–16:10" }
+    ];
+
+    const TEACHERS = {
+      "張綺老師": { role: "校內", days: 10, periods: 40, note: "手偶製作+英語戲劇展演（需彩筆、壁報紙、厚紙板）" },
+      "林老師": { role: "校內", days: 7, periods: 28, note: "校園小導演（影音創作）／桌遊設計師／校園解謎與密室逃脫" },
+      "朱老師": { role: "校內", days: 10, periods: 40, note: "節慶或健康樂活相關閱讀延伸活動（12/13 填報；實作/走讀可能需要助教）" },
+      "宋老師": { role: "校內", days: 4, periods: 16, note: "藝術可以這樣做（需購買勞作材料）" },
+      "吳老師": { role: "校內", days: 10, periods: 40, note: "越南文化、節慶與美食實作（7/6 構想寫 5-6 節，7/7、7/15 欲借烘焙教室）" },
+      "姚老師": { role: "外聘", days: 10, periods: 40, note: "未填寫課程主題與備註" },
+      "張琇老師": { role: "外聘", days: 2, periods: 8, note: "7/9 種子奇遇記；7/16 瓶之花語" },
+      "郭老師": { role: "外聘", days: 10, periods: 20, note: "羊毛氈-可愛動物篇（7/15 改填第 7~8 節；盼有電子白板教室）" },
+      "田老師": { role: "外聘", days: 4, periods: 16, note: "野外求生訓練（需購買教學裝備）" },
+      "劉老師": { role: "外聘", days: 10, periods: 40, note: "毛線編織：杯墊與午安枕（10 天完整進度已填）" }
+    };
+
+    const WEEKS = [
+      {
+        title: "第一週（7/5 – 7/9）",
+        days: [
+          {
+            date: "7/5", weekday: "星期一",
+            s0: ["張綺老師", "林老師", "朱老師"],
+            s12: ["張綺老師", "林老師", "朱老師"],
+            s34: ["張綺老師", "林老師", "朱老師"],
+            s56: ["姚老師", "郭老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "劉老師", "吳老師"]
+          },
+          {
+            date: "7/6", weekday: "星期二",
+            s0: ["張綺老師", "林老師", "朱老師"],
+            s12: ["張綺老師", "林老師", "朱老師"],
+            s34: ["張綺老師", "林老師", "朱老師"],
+            s56: ["姚老師", "郭老師", "宋老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "宋老師", "劉老師", "吳老師"]
+          },
+          {
+            date: "7/7", weekday: "星期三",
+            s0: ["張綺老師", "林老師", "朱老師"],
+            s12: ["張綺老師", "林老師", "朱老師"],
+            s34: ["張綺老師", "林老師", "朱老師"],
+            s56: ["姚老師", "郭老師", "田老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "田老師", "劉老師", "吳老師"]
+          },
+          {
+            date: "7/8", weekday: "星期四",
+            s0: ["張綺老師", "林老師", "朱老師"],
+            s12: ["張綺老師", "林老師", "朱老師"],
+            s34: ["張綺老師", "林老師", "朱老師"],
+            s56: ["姚老師", "郭老師", "宋老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "宋老師", "劉老師", "吳老師"]
+          },
+          {
+            date: "7/9", weekday: "星期五",
+            s0: ["張綺老師", "朱老師"],
+            s12: ["張綺老師", "朱老師"],
+            s34: ["張綺老師", "朱老師"],
+            s56: ["姚老師", "張琇老師", "郭老師", "田老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "張琇老師", "田老師", "劉老師", "吳老師"]
+          }
+        ]
+      },
+      {
+        title: "第二週（7/12 – 7/16）",
+        days: [
+          {
+            date: "7/12", weekday: "星期一",
+            s0: ["張綺老師", "朱老師"],
+            s12: ["張綺老師", "朱老師"],
+            s34: ["張綺老師", "朱老師"],
+            s56: ["姚老師", "郭老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "劉老師", "吳老師"]
+          },
+          {
+            date: "7/13", weekday: "星期二",
+            s0: ["張綺老師", "林老師", "朱老師"],
+            s12: ["張綺老師", "林老師", "朱老師"],
+            s34: ["張綺老師", "林老師", "朱老師"],
+            s56: ["姚老師", "郭老師", "宋老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "宋老師", "劉老師", "吳老師"]
+          },
+          {
+            date: "7/14", weekday: "星期三",
+            s0: ["張綺老師", "林老師", "朱老師"],
+            s12: ["張綺老師", "林老師", "朱老師"],
+            s34: ["張綺老師", "林老師", "朱老師"],
+            s56: ["姚老師", "郭老師", "田老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "田老師", "劉老師", "吳老師"]
+          },
+          {
+            date: "7/15", weekday: "星期四",
+            s0: ["張綺老師", "林老師", "朱老師"],
+            s12: ["張綺老師", "林老師", "朱老師"],
+            s34: ["張綺老師", "林老師", "朱老師"],
+            s56: ["姚老師", "宋老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "郭老師", "宋老師", "劉老師", "吳老師"]
+          },
+          {
+            date: "7/16", weekday: "星期五",
+            s0: ["張綺老師", "朱老師"],
+            s12: ["張綺老師", "朱老師"],
+            s34: ["張綺老師", "朱老師"],
+            s56: ["姚老師", "張琇老師", "郭老師", "田老師", "劉老師", "吳老師"],
+            s78: ["姚老師", "張琇老師", "田老師", "劉老師", "吳老師"]
+          }
+        ]
+      }
+    ];
+
+    let selectedTeacher = "ALL";
+
+    function renderFilterButtons() {
+      const row = document.getElementById("teacherFilterRow");
+      Object.keys(TEACHERS).forEach((name) => {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.dataset.teacher = name;
+        btn.textContent = name;
+        btn.addEventListener("click", () => selectTeacher(name));
+        row.appendChild(btn);
+      });
+      row.querySelector('[data-teacher="ALL"]').addEventListener("click", () => selectTeacher("ALL"));
+    }
+
+    function selectTeacher(name) {
+      selectedTeacher = (selectedTeacher === name && name !== "ALL") ? "ALL" : name;
+      document.querySelectorAll("#teacherFilterRow .btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.teacher === selectedTeacher);
+      });
+      updateBoardHighlight();
+    }
+
+    function updateBoardHighlight() {
+      document.querySelectorAll(".sticky-note").forEach((note) => {
+        const items = Array.from(note.querySelectorAll(".teacher-item"));
+        const hasTarget = selectedTeacher === "ALL" || items.some((el) => el.dataset.name === selectedTeacher);
+
+        note.classList.toggle("dimmed", selectedTeacher !== "ALL" && !hasTarget);
+        note.classList.toggle("highlighted", selectedTeacher !== "ALL" && hasTarget);
+
+        items.forEach((el) => {
+          el.classList.toggle("is-target", selectedTeacher !== "ALL" && el.dataset.name === selectedTeacher);
+        });
+      });
+    }
+
+    function renderBoard() {
+      const container = document.getElementById("boardContainer");
+      container.innerHTML = "";
+
+      WEEKS.forEach((week) => {
+        const sec = document.createElement("section");
+        sec.className = "week-section";
+
+        const badge = document.createElement("div");
+        badge.className = "week-badge";
+        badge.textContent = week.title;
+        sec.appendChild(badge);
+
+        const grid = document.createElement("div");
+        grid.className = "board-grid";
+
+        const corner = document.createElement("div");
+        grid.appendChild(corner);
+
+        SLOTS.forEach((slot) => {
+          const h = document.createElement("div");
+          h.className = "col-header";
+          h.innerHTML = `<div class="slot-name">${slot.name}</div><div class="slot-time">${slot.time}</div>`;
+          grid.appendChild(h);
+        });
+
+        week.days.forEach((day) => {
+          const dateCell = document.createElement("div");
+          dateCell.className = "date-cell";
+          dateCell.innerHTML = `<span>${day.date}</span><span class="weekday">${day.weekday}</span>`;
+          grid.appendChild(dateCell);
+
+          SLOTS.forEach((slot) => {
+            const list = day[slot.key];
+            const note = document.createElement("div");
+            note.className = "sticky-note";
+
+            const ul = document.createElement("ul");
+            ul.className = "teacher-list";
+
+            list.forEach((name, idx) => {
+              const li = document.createElement("li");
+              li.className = "teacher-item";
+              li.dataset.name = name;
+              const info = TEACHERS[name];
+              const roleClass = info.role === "校內" ? "role-internal" : "role-external";
+              li.innerHTML = `<span>${idx + 1}.${name}</span><span class="role-tag ${roleClass}">${info.role}</span>`;
+              li.addEventListener("click", () => selectTeacher(name));
+              ul.appendChild(li);
+            });
+
+            const footer = document.createElement("div");
+            footer.className = "note-footer";
+            footer.innerHTML = `<span>${day.date} ${slot.name}</span><span>共 ${list.length} 位</span>`;
+
+            note.appendChild(ul);
+            note.appendChild(footer);
+            grid.appendChild(note);
+          });
+        });
+
+        sec.appendChild(grid);
+        container.appendChild(sec);
+      });
+    }
+
+    function renderSummary() {
+      const tbody = document.getElementById("summaryBody");
+      Object.entries(TEACHERS).forEach(([name, info]) => {
+        const tr = document.createElement("tr");
+        const roleClass = info.role === "校內" ? "role-internal" : "role-external";
+        tr.innerHTML = `
+          <td><strong>${name}</strong></td>
+          <td><span class="pill ${roleClass}">${info.role}</span></td>
+          <td>${info.days} 天</td>
+          <td>${info.periods} 節</td>
+          <td>${info.note}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("toggleRoleBtn").addEventListener("click", function () {
+      document.body.classList.toggle("hide-roles");
+      this.textContent = document.body.classList.contains("hide-roles")
+        ? "顯示「校內／外聘」標籤"
+        : "隱藏「校內／外聘」標籤";
+    });
+
+    renderFilterButtons();
+    renderBoard();
+    renderSummary();
+  </script>
+</body>
+</html>
